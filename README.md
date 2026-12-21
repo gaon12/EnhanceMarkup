@@ -131,6 +131,7 @@ The parser accepts only the operations below. It never executes PHP code.
 | --- | --- |
 | EnhanceMarkupDateTags.php | Calculate calendar dates and cache results in the selected time zone |
 | EnhanceMarkupNumberTags.php | Handle constants, logarithms, statistics and rounding |
+| EnhanceMarkupTextTags.php | Convert text, bytes and Unicode code points |
 | EnhanceMarkupHooks.php | Register tags, render results and handle wiki hooks |
 | EnhanceMarkupValue.php | Validate numbers, colors and lengths |
 | EnhanceMarkupExpressionParser.php | Read tokens and build a tree using operator precedence |
