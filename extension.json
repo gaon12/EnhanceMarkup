@@ -17,7 +17,8 @@
         "EnhanceMarkupMarkup": "includes/EnhanceMarkupMarkup.php",
         "EnhanceMarkupValue": "includes/EnhanceMarkupValue.php",
         "EnhanceMarkupExpressionParser": "includes/EnhanceMarkupExpressionParser.php",
-        "EnhanceMarkupDateTags": "includes/EnhanceMarkupDateTags.php"
+        "EnhanceMarkupDateTags": "includes/EnhanceMarkupDateTags.php",
+        "EnhanceMarkupNumberTags": "includes/EnhanceMarkupNumberTags.php"
     },
     "ResourceModules": {
         "ext.EnhanceMarkup.styles": {
