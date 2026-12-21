@@ -131,7 +131,8 @@ The parser accepts only the operations below. It never executes PHP code.
 | --- | --- |
 | EnhanceMarkupHooks.php | Register tags, render results and handle wiki hooks |
 | EnhanceMarkupValue.php | Validate numbers, colors and lengths |
-| EnhanceMarkupMath.php | Parse and evaluate expressions |
+| EnhanceMarkupExpressionParser.php | Read tokens and build a tree using operator precedence |
+| EnhanceMarkupMath.php | Evaluate the tree and call allowed functions |
 | EnhanceMarkupMarkup.php | Convert short syntax outside protected text |
 
 Styles and animations live in `resources/ext.EnhanceMarkup.styles.css`.

@@ -63,8 +63,12 @@ namespace MediaWiki {
 }
 namespace {
     class HtmlArmor { public function __construct(public string $html) {} }
-    foreach (['Value', 'Math', 'Markup', 'Hooks'] as $name) {
-        require_once dirname(__DIR__) . '/includes/EnhanceMarkup' . $name . '.php';
-    }
+    $root = dirname(__DIR__);
+    $classes = json_decode(file_get_contents($root . '/extension.json'), true, 512, JSON_THROW_ON_ERROR)['AutoloadClasses'];
+    spl_autoload_register(static function (string $class) use ($root, $classes): void {
+        if (isset($classes[$class])) {
+            require_once $root . '/' . $classes[$class];
+        }
+    });
     date_default_timezone_set('UTC');
 }
