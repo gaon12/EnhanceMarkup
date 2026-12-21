@@ -20,7 +20,8 @@
         "EnhanceMarkupDateTags": "includes/EnhanceMarkupDateTags.php",
         "EnhanceMarkupNumberTags": "includes/EnhanceMarkupNumberTags.php",
         "EnhanceMarkupTextTags": "includes/EnhanceMarkupTextTags.php",
-        "EnhanceMarkupRandomTags": "includes/EnhanceMarkupRandomTags.php"
+        "EnhanceMarkupRandomTags": "includes/EnhanceMarkupRandomTags.php",
+        "EnhanceMarkupDisplayTags": "includes/EnhanceMarkupDisplayTags.php"
     },
     "ResourceModules": {
         "ext.EnhanceMarkup.styles": {

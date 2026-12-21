@@ -133,7 +133,8 @@ The parser accepts only the operations below. It never executes PHP code.
 | EnhanceMarkupNumberTags.php | Handle constants, logarithms, statistics and rounding |
 | EnhanceMarkupTextTags.php | Convert text, bytes and Unicode code points |
 | EnhanceMarkupRandomTags.php | Choose a branch, draw numbers and generate random strings without caching |
-| EnhanceMarkupHooks.php | Register tags, render results and handle wiki hooks |
+| EnhanceMarkupDisplayTags.php | Render wiki content, images, colors and layout with the shared style module |
+| EnhanceMarkupHooks.php | Register tags, check input, escape plain results and handle wiki hooks |
 | EnhanceMarkupValue.php | Validate numbers, colors and lengths |
 | EnhanceMarkupExpressionParser.php | Read tokens and build a tree using operator precedence |
 | EnhanceMarkupMath.php | Evaluate the tree and call allowed functions |
