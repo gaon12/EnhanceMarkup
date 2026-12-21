@@ -212,7 +212,7 @@ REGEX;
             }
             return $name($raw);
         }
-        $special = ['round' => [1, 2], 'intdiv' => [2, 2], 'decbin' => [1, 1], 'dechex' => [1, 1],
+        $special = ['log2' => [1, 1], 'round' => [1, 2], 'intdiv' => [2, 2], 'decbin' => [1, 1], 'dechex' => [1, 1],
             'decoct' => [1, 1], 'sec' => [1, 1], 'csc' => [1, 1], 'cot' => [1, 1],
             'arcsec' => [1, 1], 'arccsc' => [1, 1], 'arccot' => [1, 1]];
         $bounds = self::FUNCTIONS[$name] ?? $special[$name] ?? null;
@@ -226,6 +226,7 @@ REGEX;
             return $this->finite($name(...$args));
         }
         return $this->finite(match ($name) {
+            'log2' => EnhanceMarkupValue::log2($x),
             'round' => round($x, EnhanceMarkupValue::integer($args[1] ?? 0, -14, 14)),
             'intdiv' => intdiv(EnhanceMarkupValue::integer($x, PHP_INT_MIN, PHP_INT_MAX),
                 EnhanceMarkupValue::integer($args[1], PHP_INT_MIN, PHP_INT_MAX)),

@@ -13,6 +13,13 @@ final class EnhanceMarkupValue {
         return (float)$value;
     }
 
+    public static function log2(float $value): float {
+        if ($value <= 0) {
+            throw new InvalidArgumentException('The base-2 logarithm requires a positive number.');
+        }
+        return log($value, 2);
+    }
+
     public static function integer($value, int $min, int $max): int {
         $raw = trim((string)$value);
         if (!preg_match('/^[+-]?\d+$/D', $raw)) {

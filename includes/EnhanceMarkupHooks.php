@@ -120,8 +120,13 @@ final class EnhanceMarkupHooks {
         return round($value, trim($input) === '' ? 14 : EnhanceMarkupValue::integer($input, 0, 14));
     }
     public static function piRender($input, $args, $parser, $frame) { return self::constant(M_PI, $input); }
-    // Historical <log2> computes ln(2), not log base 2 of the input.
-    public static function log2Render($input, $args, $parser, $frame) { return self::constant(M_LN2, $input); }
+    public static function log2Render($input, $args, $parser, $frame): float {
+        $result = EnhanceMarkupValue::log2(EnhanceMarkupValue::number($input));
+        return isset($args['digits'])
+            ? round($result, EnhanceMarkupValue::integer($args['digits'], 0, 14))
+            : $result;
+    }
+
     public static function eulerRender($input, $args, $parser, $frame) { return self::constant(M_E, $input); }
     public static function sqrt2Render($input, $args, $parser, $frame) { return self::constant(M_SQRT2, $input); }
     public static function mathcalcRender($input, $args, $parser, $frame) {

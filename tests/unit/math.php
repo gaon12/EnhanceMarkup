@@ -22,3 +22,16 @@ foreach (['system("whoami")', 'phpinfo()', '1/0', 'sqrt(-1)', '10^10000', '1e999
     'round(1,1000)', 'if(1,2)', '1=2', str_repeat('(', 100) . '1' . str_repeat(')', 100),
     str_repeat('1+', 3000) . '1', 'min("not a number",1)', 'if("\"x\"",1,2)',
 ] as $expression) { rejects('mathcalc', $expression); }
+
+expect('log2', '8', [], '3');
+expect('log2', '1', [], '0');
+expect('log2', '0.5', [], '-1');
+expect('log2', '3', ['digits' => '3'], '1.585');
+expect('mathcalc', 'log2(16)', [], '4');
+expect('mathcalc', 'round(ln(2),3)', [], '0.693');
+foreach (['', '0', '-2', 'abc'] as $input) {
+    rejects('log2', $input);
+}
+rejects('log2', '8', ['digits' => '15']);
+rejects('mathcalc', 'log2(0)');
+rejects('mathcalc', 'log2(2,3)');
