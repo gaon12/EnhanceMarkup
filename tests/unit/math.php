@@ -35,3 +35,13 @@ foreach (['', '0', '-2', 'abc'] as $input) {
 rejects('log2', '8', ['digits' => '15']);
 rejects('mathcalc', 'log2(0)');
 rejects('mathcalc', 'log2(2,3)');
+
+// Decimal values on a rounding boundary must stay on that boundary.
+foreach (['0.29', '0.07', '-0.29', '-0.07', '1.15'] as $value) {
+    expect('ceil', $value, ['digits' => '2'], $value);
+    expect('floor', $value, ['digits' => '2'], $value);
+}
+expect('ceil', '0.070001', ['digits' => '2'], '0.08');
+expect('floor', '0.289999', ['digits' => '2'], '0.28');
+expect('floor', '-101', ['digits' => '-2'], '-200');
+expect('ceil', '1e-20', ['digits' => '2'], '0.01');

@@ -100,6 +100,8 @@ The parser accepts only the operations below. It never executes PHP code.
 - Lists accept up to 4096 items. Numeric operations reject nonnumeric values,
   nonfinite results and values outside their domain. Rounding accepts -14 to 14 places.
   Constants accept 0 to 14 places.
+  Both `<floor digits="2">0.29</floor>` and `<ceil digits="2">0.29</ceil>`
+  return 0.29. A negative precision rounds to tens, hundreds or larger units.
 - Colors accept HEX, names and comma-separated RGB(A) or HSL(A) values.
   CSS declarations, URLs and variables are blocked. Lengths accept 0 to 10000
   in px, em, rem, %, vw or vh. Only zero can omit its unit.

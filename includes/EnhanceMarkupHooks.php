@@ -399,7 +399,12 @@ final class EnhanceMarkupHooks {
     private static function rounded(string $input, array $args, string $operation): float {
         $value = EnhanceMarkupValue::number($input);
         $digits = EnhanceMarkupValue::integer($args['digits'] ?? 0, -14, 14);
-        if ($operation === 'round') { return round($value, $digits); }
+        // Scaling 0.29 by 100 can produce 28.999999999999996.
+        // Keep numbers already at the requested precision unchanged.
+        $nearest = round($value, $digits);
+        if ($operation === 'round' || $nearest === $value) {
+            return $nearest;
+        }
         $scale = 10 ** $digits;
         $scaled = $value * $scale;
         if (!is_finite($scaled)) { throw new InvalidArgumentException('Number is too large at this precision.'); }
