@@ -97,6 +97,9 @@ The parser accepts only the operations below. It never executes PHP code.
 - Draw endpoints range from -1,000,000,000 to 1,000,000,000. Single values, reversed
   ranges and negative ranges such as `-10--1` work. Unique draws store only the swaps needed.
   Draw counts and random strings have a limit of 1024.
+- Both `<average>` and `avg()` keep small terms when large values cancel.
+  For example, `avg(1e16,1,-1e16)` returns about 0.33333333333333.
+  If the sum overflows, the calculation retries with smaller values.
 - Lists accept up to 4096 items. Numeric operations reject nonnumeric values,
   nonfinite results and values outside their domain. Rounding accepts -14 to 14 places.
   Constants accept 0 to 14 places.

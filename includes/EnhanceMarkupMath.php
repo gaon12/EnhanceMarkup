@@ -195,7 +195,7 @@ REGEX;
             $values = array_map([$this, 'numeric'], $values);
             return $this->finite(match ($name) {
                 'min' => min($values), 'max' => max($values),
-                'avg' => array_sum($values) / count($values),
+                'avg' => EnhanceMarkupValue::average($values),
                 'median' => EnhanceMarkupValue::median($values),
             });
         }

@@ -45,3 +45,11 @@ expect('ceil', '0.070001', ['digits' => '2'], '0.08');
 expect('floor', '0.289999', ['digits' => '2'], '0.28');
 expect('floor', '-101', ['digits' => '-2'], '-200');
 expect('ceil', '1e-20', ['digits' => '2'], '0.01');
+
+foreach (['1e308,1e308' => 1e308, '1e16,1,-1e16' => 1 / 3, '1e308,1e308,-1e308,-1e308' => 0] as $list => $mean) {
+    expect('average', $list, [], (string)$mean);
+    expect('mathcalc', "avg($list)", [], (string)$mean);
+}
+foreach (['average', 'median', 'mode'] as $tag) {
+    rejects($tag, str_repeat('1,', 4096) . '1');
+}

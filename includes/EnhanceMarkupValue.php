@@ -39,15 +39,47 @@ final class EnhanceMarkupValue {
         return $number;
     }
 
-    public static function numbers(string $input): array {
+    public static function listItems(string $input): array {
         if (trim($input) === '') {
-            throw new InvalidArgumentException('At least one number is required.');
+            throw new InvalidArgumentException('At least one value is required.');
         }
-        $values = explode(',', $input);
+        $values = explode(',', $input, 4097);
         if (count($values) > 4096) {
             throw new InvalidArgumentException('At most 4096 values are allowed.');
         }
-        return array_map([self::class, 'number'], array_map('trim', $values));
+        return $values;
+    }
+
+    public static function numbers(string $input): array {
+        return array_map([self::class, 'number'], self::listItems($input));
+    }
+
+    public static function average(array $values): float {
+        if (!$values) {
+            throw new InvalidArgumentException('At least one number is required.');
+        }
+        $sum = self::compensatedSum($values, 1);
+        if (is_finite($sum)) {
+            return $sum / count($values);
+        }
+
+        // A power of two keeps the binary digits intact. The list holds at most 4096 values.
+        return (self::compensatedSum($values, 4096) / count($values)) * 4096;
+    }
+
+    private static function compensatedSum(array $values, int $scale): float {
+        $sum = 0.0;
+        $correction = 0.0;
+        foreach ($values as $value) {
+            $value /= $scale;
+            $next = $sum + $value;
+            // Recover the low digits lost when adding numbers of very different sizes.
+            $correction += abs($sum) >= abs($value)
+                ? ($sum - $next) + $value
+                : ($value - $next) + $sum;
+            $sum = $next;
+        }
+        return $sum + $correction;
     }
 
     public static function median(array $values): float {

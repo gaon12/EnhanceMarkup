@@ -175,14 +175,11 @@ final class EnhanceMarkupHooks {
         return implode(', ', $results);
     }
     public static function averageRender($input, $args, $parser, $frame) {
-        $values = EnhanceMarkupValue::numbers($input);
-        return array_sum($values) / count($values);
+        return EnhanceMarkupValue::average(EnhanceMarkupValue::numbers($input));
     }
     public static function medianRender($input, $args, $parser, $frame) { return EnhanceMarkupValue::median(EnhanceMarkupValue::numbers($input)); }
     public static function modeRender($input, $args, $parser, $frame) {
-        if (trim($input) === '') { throw new InvalidArgumentException('At least one value is required.'); }
-        $values = array_map('trim', explode(',', $input));
-        if (count($values) > 4096) { throw new InvalidArgumentException('At most 4096 values are allowed.'); }
+        $values = array_map('trim', EnhanceMarkupValue::listItems($input));
         $counts = array_count_values($values);
         return implode(', ', array_keys($counts, max($counts), true));
     }
