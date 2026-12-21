@@ -129,6 +129,7 @@ The parser accepts only the operations below. It never executes PHP code.
 
 | File under includes/ | Purpose |
 | --- | --- |
+| EnhanceMarkupDateTags.php | Calculate calendar dates and cache results in the selected time zone |
 | EnhanceMarkupHooks.php | Register tags, render results and handle wiki hooks |
 | EnhanceMarkupValue.php | Validate numbers, colors and lengths |
 | EnhanceMarkupExpressionParser.php | Read tokens and build a tree using operator precedence |
