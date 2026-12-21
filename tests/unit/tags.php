@@ -1,0 +1,26 @@
+<?php
+
+foreach ([
+    ['average', '0', [], '0'], ['median', '0', [], '0'], ['mode', '0', [], '0'],
+    ['average', '1,2,3', [], '2'], ['median', '4,1,2,3', [], '2.5'], ['mode', 'a,b,a,c,b', [], 'a, b'],
+    ['count', '1000', ['value' => '0'], '3'], ['count', 'test', ['value' => ''], '0'],
+    ['pi', '0', [], '3'], ['pi', '2', [], '3.14'], ['sqrt2', '3', [], '1.414'], ['log2', '3', [], '0.693'],
+    ['euler', '3', [], '2.718'], ['ceil', '1.231', ['digits' => '2'], '1.24'],
+    ['floor', '-1.231', ['digits' => '2'], '-1.24'], ['round', '1234', ['digits' => '-2'], '1200'],
+    ['len', '가😀0', [], '3'], ['upper', 'abc', [], 'ABC'], ['lower', 'ABC', [], 'abc'],
+    ['reverse', '가😀0', [], '0😀가'], ['sort-asc', 'cba', [], 'abc'], ['sort-desc', 'abc', [], 'cba'],
+    ['rmspaces', " 가\t나\n ", [], '가나'], ['isupper', 'ABC', [], 'True'], ['islower', 'abc', [], 'True'],
+    ['isupper', '123', [], 'False'], ['islower', '', [], 'False'],
+    ['urlencode', '가 a+', [], '%EA%B0%80+a%2B'], ['urldecode', 'a%2Bb+c', [], 'a+b c'],
+    ['leapyear', '2000', [], 'True'], ['leapyear', '1900', [], 'False'], ['leapyear', '2024', [], 'True'],
+    ['dayofweek', '2024-02-29', [], 'Thu'], ['hash', 'test', ['type' => 'sha256'], hash('sha256', 'test')],
+    ['ascii', '0 65 255', ['type' => '10', 'to' => '16'], '0, 41, FF'],
+    ['ascii', '0 A', ['type' => 'str', 'to' => '10'], '48, 65'],
+    ['ascii', '0x41', ['type' => '16', 'to' => 'str'], 'A'],
+    ['unicode', 'U+AC00 1F600', ['type' => '16', 'to' => 'str'], '가😀'],
+    ['unicode', '가 😀', ['type' => 'str', 'to' => '16'], 'U+AC00, U+1F600'],
+    ['unicode', '0', ['type' => 'str', 'to' => '16'], 'U+30'],
+    ['unicode', '0000', ['type' => '16', 'to' => 'str'], "\0"],
+    ['datecalc', '2024-02-28 + 1 day', [], '2024-02-29 00:00:00'],
+    ['datecalc', '2024-01-01T00:00:00+09:00 + 1 day', [], '2024-01-02 00:00:00'],
+] as [$tag, $input, $args, $expected]) { expect($tag, $input, $args, $expected); }
