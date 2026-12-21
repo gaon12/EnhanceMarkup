@@ -41,7 +41,7 @@ final class EnhanceMarkupHooks {
     private static int $renderDepth = 0;
 
     public static function onParserFirstCallInit(Parser $parser): void {
-        foreach (array_keys(self::TAGS) as $tag) {
+        foreach (self::TAGS as $tag => $method) {
             $parser->setHook($tag, static fn($input, array $args, Parser $parser, PPFrame $frame) =>
                 self::renderTag($tag, $input, $args, $parser, $frame));
         }
@@ -76,7 +76,9 @@ final class EnhanceMarkupHooks {
     }
 
     public static function onParserBeforeInternalParse(Parser $parser, &$text, $stripState): void {
-        $result = EnhanceMarkupMarkup::transform($text, array_keys(self::TAGS));
+        static $tagNames = null;
+        $tagNames ??= array_keys(self::TAGS);
+        $result = EnhanceMarkupMarkup::transform($text, $tagNames);
         if ($result !== $text || preg_match('/<(?:del|s)\b/i', $text)) {
             self::styles($parser);
         }

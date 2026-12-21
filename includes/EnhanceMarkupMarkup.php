@@ -3,9 +3,15 @@
 /** Convert shorthand before MediaWiki sanitizes and parses the generated tags. */
 final class EnhanceMarkupMarkup {
     private static ?string $pattern = null;
+    private static array $protectedTags = [];
 
     public static function transform(string $text, array $extensionTags): string {
-        if (self::$pattern === null) {
+        // Skip the full protection and replacement pattern on ordinary paragraphs.
+        if (!preg_match('/\[|~~|,,|\^\^|\{\{\{|----|\*\*\*\*|____/', $text)) {
+            return $text;
+        }
+        if (self::$pattern === null || self::$protectedTags !== $extensionTags) {
+            self::$protectedTags = $extensionTags;
             $tags = implode('|', array_map(static fn($tag) => preg_quote($tag, '~'),
                 array_merge(['nowiki', 'pre', 'code', 'source', 'syntaxhighlight', 'math'], $extensionTags)));
             // Opaque bodies are handled by their own callbacks. Preserve attributes and URL paths.

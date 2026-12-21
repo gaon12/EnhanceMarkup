@@ -68,7 +68,8 @@ Use `[br]`, `[hr]`, `~~strike~~`, `,,subscript,,` and `^^superscript^^`.
 Change the font size with `{{{+1 bigger}}}` or `{{{-1 smaller}}}` using levels 1 through 5.
 Four or more identical `-`, `*` or `_` characters on their own line create a rule.
 
-The converter skips URLs, HTML attributes, comments, signatures, extension tag bodies
+The converter skips the replacement pass when no short syntax marker is present.
+It protects URLs, HTML attributes, comments, signatures, extension tag bodies
 and the contents of `nowiki`, `pre`, `code`, `source`, `syntaxhighlight` and `math`.
 Rich text tags parse their own content separately.
 
