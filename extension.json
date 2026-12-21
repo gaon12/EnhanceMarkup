@@ -1,0 +1,35 @@
+{
+    "name": "EnhanceMarkup",
+    "description": "Provides enhanced markup functionalities",
+    "version": "1.1.0",
+    "author": [
+        "Jeong Gaon"
+    ],
+    "url": "https://www.gaon.xyz/mw_extensions",
+    "type": "other",
+    "license-name": "MIT",
+    "requires": {
+        "MediaWiki": ">= 1.43.0"
+    },
+    "AutoloadClasses": {
+        "EnhanceMarkupHooks": "includes/EnhanceMarkupHooks.php",
+        "EnhanceMarkupMath": "includes/EnhanceMarkupMath.php",
+        "EnhanceMarkupMarkup": "includes/EnhanceMarkupMarkup.php",
+        "EnhanceMarkupValue": "includes/EnhanceMarkupValue.php"
+    },
+    "ResourceModules": {
+        "ext.EnhanceMarkup.styles": {
+            "styles": "resources/ext.EnhanceMarkup.styles.css"
+        }
+    },
+    "ResourceFileModulePaths": {
+        "localBasePath": "",
+        "remoteExtPath": "EnhanceMarkup"
+    },
+    "Hooks": {
+        "ParserFirstCallInit": "EnhanceMarkupHooks::onParserFirstCallInit",
+        "ParserBeforeInternalParse": "EnhanceMarkupHooks::onParserBeforeInternalParse",
+        "OutputPageRenderCategoryLink": "EnhanceMarkupHooks::onOutputPageRenderCategoryLink"
+    },
+    "manifest_version": 2
+}

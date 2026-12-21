@@ -1,0 +1,16 @@
+{
+    "name": "gaon/enhance-markup",
+    "description": "Provides enhanced markup functionalities",
+    "type": "mediawiki-extension",
+    "license": "MIT",
+    "require": {
+        "php": ">=8.1",
+        "ext-mbstring": "*"
+    },
+    "autoload": {
+        "classmap": ["includes/"]
+    },
+    "scripts": {
+        "test": "@php tests/run.php"
+    }
+}
